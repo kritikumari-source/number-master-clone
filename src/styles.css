@@ -1,0 +1,41 @@
+:root{
+  --bg: #0f1724;
+  --panel: #0b1220;
+  --accent: #7dd3fc;
+  --muted: #6b7280;
+  --cell-bg: #111827;
+  --fade: rgba(255,255,255,0.12);
+}
+
+body { margin:0; font-family:Inter, system-ui, sans-serif; background: linear-gradient(180deg,#071025,#0f1724); color:#e6eef6; min-height:100vh; }
+
+.app-root { padding:18px; max-width:960px; margin:0 auto; }
+
+header h1 { margin:0; font-size:22px; }
+.level-cards { display:flex; gap:12px; margin-top:12px; }
+.level-card { padding:12px; background:#081226; border-radius:8px; border:1px solid #102033; cursor:pointer; color:inherit; }
+
+.game-root { margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+
+.hud { display:flex; width:100%; justify-content:space-between; align-items:center; padding:8px 12px; background:rgba(255,255,255,0.02); border-radius:8px; }
+.board { display:grid; gap:8px; width:100%; max-width:720px; margin: 0 auto; padding:6px; }
+
+.cell { aspect-ratio: 1/1; border-radius:10px; background:var(--cell-bg); border:1px solid rgba(255,255,255,0.04); display:flex; align-items:center; justify-content:center; position:relative; font-size:22px; color:#e6eef6; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease; }
+.cell:hover { transform: translateY(-4px); box-shadow: 0 10px 18px rgba(0,0,0,0.5); }
+
+.cell.empty { background: transparent; border: 1px dashed rgba(255,255,255,0.02); cursor: default; }
+
+.cell.selected { box-shadow: 0 0 0 3px rgba(125,211,252,0.12); transform: translateY(-2px) scale(1.02); }
+.cell.matched { filter: grayscale(30%) brightness(0.75); opacity:0.6; }
+.cell.invalid { animation: shake .34s; border-color: #f87171; box-shadow: 0 0 0 3px rgba(248,113,113,0.12); }
+@keyframes shake {
+  0%{ transform: translateX(0) }
+  25%{ transform: translateX(-6px) }
+  50%{ transform: translateX(6px) }
+  75%{ transform: translateX(-4px) }
+  100%{ transform: translateX(0) }
+}
+
+.matched-overlay { position:absolute; right:6px; top:6px; font-size:12px; opacity:0.9; }
+.modal-overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.5); }
+.modal { background: #071226; color: inherit; padding:18px; border-radius:12px; min-width:260px; text-align:center; }
